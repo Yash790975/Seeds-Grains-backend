@@ -1,0 +1,2248 @@
+{
+  "info": {
+    "name": "Seeds & Grains Export API",
+    "description": "Complete API collection for the Seeds & Grains Export backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Add Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Super Admin\",\n  \"email\": \"admin@seedsgrains.com\",\n  \"password\": \"Admin@123\",\n  \"mobile\": \"9876543210\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/add",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "add"
+              ]
+            },
+            "description": "Creates a new admin. The `key` is auto-generated internally. Password is AES-256 encrypted. A welcome email with temp credentials is sent to the admin's email."
+          }
+        },
+        {
+          "name": "Update Admin",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Super Admin Updated\",\n  \"email\": \"admin_new@seedsgrains.com\",\n  \"password\": \"NewPass@123\",\n  \"mobile\": \"9000000000\",\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/update/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "All fields are optional. If password is updated it is re-encrypted using the admin's key."
+          }
+        },
+        {
+          "name": "Get Admin By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/admin/get-by-id/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "get-by-id",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Admins",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/admin/get-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "get-all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Admin",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/admin/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@seedsgrains.com\",\n  \"password\": \"Admin@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "login"
+              ]
+            },
+            "description": "No JWT. Password is decrypted using the admin's key and compared. Returns admin data on success."
+          }
+        },
+        {
+          "name": "Step 1 — Request OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@seedsgrains.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/request-otp",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "request-otp"
+              ]
+            },
+            "description": "Sends a 6-digit OTP to the admin's email. OTP is stored in-memory and expires in 5 minutes."
+          }
+        },
+        {
+          "name": "Step 2 — Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@seedsgrains.com\",\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/verify-otp",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "verify-otp"
+              ]
+            },
+            "description": "Verifies the OTP against the in-memory store. OTP is NOT cleared after this step — it is still required in Step 3."
+          }
+        },
+        {
+          "name": "Step 3 — Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@seedsgrains.com\",\n  \"otp\": \"123456\",\n  \"newPassword\": \"NewAdmin@456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/change-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "change-password"
+              ]
+            },
+            "description": "Re-verifies OTP, encrypts the new password using the admin's key, saves it, then clears the OTP from the store."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Add Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Super Admin\",\n  \"email\": \"admin@seedsgrains.com\",\n  \"password\": \"Admin@123\",\n  \"key\": \"SEEDS_ADMIN_KEY_2024\",\n  \"mobile\": \"+919876543210\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/add",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "add"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Admin",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Super Admin Updated\",\n  \"mobile\": \"+919999999999\",\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/update/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Admin By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/admin/get-by-id/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "get-by-id",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Admins",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/admin/get-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "get-all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Admin",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/admin/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@seedsgrains.com\",\n  \"password\": \"Admin@123\",\n  \"key\": \"SEEDS_ADMIN_KEY_2024\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Request OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@seedsgrains.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/request-otp",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "request-otp"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@seedsgrains.com\",\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/verify-otp",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "verify-otp"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resetToken\": \"<token_from_verify_otp>\",\n  \"newPassword\": \"NewAdmin@456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/change-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "change-password"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Categories",
+      "item": [
+        {
+          "name": "Create Product Category",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "category_name",
+                  "value": "Oil Seeds",
+                  "type": "text"
+                },
+                {
+                  "key": "short_description",
+                  "value": "High quality oil seeds for export",
+                  "type": "text"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/product-categories/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-categories",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Product Category",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "category_name",
+                  "value": "Oil Seeds Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "short_description",
+                  "value": "Updated description",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/product-categories/update/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-categories",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Product Category",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/product-categories/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-categories",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Product Categories",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/product-categories/get-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-categories",
+                "get-all"
+              ],
+              "query": [
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product Category By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/product-categories/get-by-id/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-categories",
+                "get-by-id",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change Product Category Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/product-categories/change-status/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-categories",
+                "change-status",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Types",
+      "item": [
+        {
+          "name": "Create Product Type",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "product_category_id",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "type_name",
+                  "value": "Java Peanuts",
+                  "type": "text"
+                },
+                {
+                  "key": "short_description",
+                  "value": "Premium Java peanuts",
+                  "type": "text"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/product-types/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-types",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Product Type",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "type_name",
+                  "value": "Java Peanuts Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/product-types/update/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-types",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Product Type",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/product-types/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-types",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Product Types",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/product-types/get-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-types",
+                "get-all"
+              ],
+              "query": [
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product Type By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/product-types/get-by-id/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-types",
+                "get-by-id",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product Types By Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/product-types/by-category/:categoryId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-types",
+                "by-category",
+                ":categoryId"
+              ],
+              "variable": [
+                {
+                  "key": "categoryId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change Product Type Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/product-types/change-status/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product-types",
+                "change-status",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "product_category_id",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "product_type_id",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "product_name",
+                  "value": "Bold Peanuts 40/50",
+                  "type": "text"
+                },
+                {
+                  "key": "product_code",
+                  "value": "BP-4050",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Premium bold peanuts graded 40/50",
+                  "type": "text"
+                },
+                {
+                  "key": "specifications",
+                  "value": "[{\"key\":\"Moisture\",\"value\":\"Max 8%\"},{\"key\":\"Admixture\",\"value\":\"Max 1%\"}]",
+                  "type": "text"
+                },
+                {
+                  "key": "applications",
+                  "value": "[\"Edible oil\",\"Snack food\",\"Peanut butter\"]",
+                  "type": "text"
+                },
+                {
+                  "key": "packaging_options",
+                  "value": "[\"25 kg PP bags\",\"50 kg jute bags\"]",
+                  "type": "text"
+                },
+                {
+                  "key": "seo_title",
+                  "value": "Bold Peanuts 40/50 Exporter",
+                  "type": "text"
+                },
+                {
+                  "key": "seo_description",
+                  "value": "Buy premium bold peanuts 40/50",
+                  "type": "text"
+                },
+                {
+                  "key": "is_featured",
+                  "value": "false",
+                  "type": "text"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "featured_image",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/products/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "product_name",
+                  "value": "Bold Peanuts Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Updated description",
+                  "type": "text"
+                },
+                {
+                  "key": "featured_image",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/products/update/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/products/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products/get-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "get-all"
+              ],
+              "query": [
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products/get-by-id/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "get-by-id",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Products By Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products/by-category/:categoryId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "by-category",
+                ":categoryId"
+              ],
+              "variable": [
+                {
+                  "key": "categoryId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Products By Type",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products/by-type/:typeId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "by-type",
+                ":typeId"
+              ],
+              "variable": [
+                {
+                  "key": "typeId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Featured Products",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products/featured",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "featured"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Request Quotes",
+      "item": [
+        {
+          "name": "Create Request Quote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"\",\n  \"customer_name\": \"John Smith\",\n  \"company_name\": \"Smith Trading Co.\",\n  \"email\": \"john@smithtrading.com\",\n  \"mobile\": \"+1234567890\",\n  \"country\": \"USA\",\n  \"quantity_required\": \"10 MT\",\n  \"message\": \"Please send us your best CIF price.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/request-quotes/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "request-quotes",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Request Quote",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity_required\": \"20 MT\",\n  \"message\": \"Updated message\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/request-quotes/update/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "request-quotes",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Request Quote",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/request-quotes/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "request-quotes",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Request Quotes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/request-quotes/get-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "request-quotes",
+                "get-all"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Pending",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Request Quote By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/request-quotes/get-by-id/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "request-quotes",
+                "get-by-id",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change Request Quote Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Contacted\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/request-quotes/change-status/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "request-quotes",
+                "change-status",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Quotes By Product",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/request-quotes/by-product/:productId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "request-quotes",
+                "by-product",
+                ":productId"
+              ],
+              "variable": [
+                {
+                  "key": "productId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blog Categories",
+      "item": [
+        {
+          "name": "Create Blog Category",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "category_name",
+                  "value": "Industry News",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Latest news from the seeds industry",
+                  "type": "text"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/blog-categories/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blog-categories",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Blog Category",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "category_name",
+                  "value": "Industry News Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/blog-categories/update/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blog-categories",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Blog Category",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/blog-categories/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blog-categories",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Blog Categories",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/blog-categories/get-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blog-categories",
+                "get-all"
+              ],
+              "query": [
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Blog Category By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/blog-categories/get-by-id/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blog-categories",
+                "get-by-id",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change Blog Category Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/blog-categories/change-status/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blog-categories",
+                "change-status",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blogs",
+      "item": [
+        {
+          "name": "Create Blog",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "blog_category_id",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Global Peanut Market Trends 2025",
+                  "type": "text"
+                },
+                {
+                  "key": "short_description",
+                  "value": "An overview of global peanut export trends",
+                  "type": "text"
+                },
+                {
+                  "key": "content",
+                  "value": "<p>Full blog content here...</p>",
+                  "type": "text"
+                },
+                {
+                  "key": "tags",
+                  "value": "[\"peanuts\",\"export\",\"market\"]",
+                  "type": "text"
+                },
+                {
+                  "key": "seo_title",
+                  "value": "Peanut Market Trends 2025",
+                  "type": "text"
+                },
+                {
+                  "key": "seo_description",
+                  "value": "Read about global peanut market trends",
+                  "type": "text"
+                },
+                {
+                  "key": "is_featured",
+                  "value": "false",
+                  "type": "text"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/blogs/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blogs",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Blog",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Updated Blog Title",
+                  "type": "text"
+                },
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/blogs/update/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blogs",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Blog",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/blogs/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blogs",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Blogs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/blogs/get-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blogs",
+                "get-all"
+              ],
+              "query": [
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Blog By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/blogs/get-by-id/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blogs",
+                "get-by-id",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Featured Blogs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/blogs/featured",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blogs",
+                "featured"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Blogs By Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/blogs/by-category/:categoryId",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blogs",
+                "by-category",
+                ":categoryId"
+              ],
+              "variable": [
+                {
+                  "key": "categoryId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Blogs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/blogs/search?q=peanut",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blogs",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "peanut"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change Blog Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/blogs/change-status/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blogs",
+                "change-status",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Team Members",
+      "item": [
+        {
+          "name": "Create Team Member",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Rajesh Patel",
+                  "type": "text"
+                },
+                {
+                  "key": "designation",
+                  "value": "Managing Director",
+                  "type": "text"
+                },
+                {
+                  "key": "experience",
+                  "value": "20+ years",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Expert in agri commodity exports",
+                  "type": "text"
+                },
+                {
+                  "key": "linkedin",
+                  "value": "https://linkedin.com/in/rajeshpatel",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "rajesh@company.com",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile",
+                  "value": "+919876543210",
+                  "type": "text"
+                },
+                {
+                  "key": "display_order",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/team-members/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "team-members",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Team Member",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "designation",
+                  "value": "CEO",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/team-members/update/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "team-members",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Team Member",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/team-members/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "team-members",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Team Members",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/team-members/get-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "team-members",
+                "get-all"
+              ],
+              "query": [
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Team Member By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/team-members/get-by-id/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "team-members",
+                "get-by-id",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change Team Member Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/team-members/change-status/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "team-members",
+                "change-status",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contact Us",
+      "item": [
+        {
+          "name": "Create Contact Enquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Johnson\",\n  \"email\": \"alice@globalfoods.com\",\n  \"mobile\": \"+44123456789\",\n  \"company_name\": \"Global Foods Ltd.\",\n  \"country\": \"United Kingdom\",\n  \"subject\": \"Bulk Order Inquiry\",\n  \"message\": \"We are interested in placing a bulk order for sesame seeds. Please get in touch.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/contact-us/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contact-us",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Contact Enquiry",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Contacted\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/contact-us/update/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contact-us",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Contact Enquiry",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/contact-us/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contact-us",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Contact Enquiries",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/contact-us/get-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contact-us",
+                "get-all"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Pending",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Contact Enquiry By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/contact-us/get-by-id/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contact-us",
+                "get-by-id",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change Contact Enquiry Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/contact-us/change-status/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contact-us",
+                "change-status",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
