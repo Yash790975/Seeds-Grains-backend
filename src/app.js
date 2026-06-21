@@ -3,7 +3,6 @@ const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
 
-const { UPLOADS_ROOT } = require("./middlewares/upload");
 const errorHandler = require("./middlewares/errorHandler");
 
 // Route imports
@@ -17,22 +16,13 @@ const blogRoutes = require("./routes/blog.routes");
 const teamMemberRoutes = require("./routes/teamMember.routes");
 const contactUsRoutes = require("./routes/contactUs.routes");
 
-const app = express();
+const app = express(); 
 
 // Security & utility middlewares
 app.use(helmet());
 app.use(cors());
 app.use(express.json({ limit: "12mb" }));
 app.use(express.urlencoded({ extended: true, limit: "12mb" }));
-
-// Static file serving for uploads
-// Accessible at: http://localhost:5000/uploads/products/categories/image.jpg
-app.use("/uploads", express.static(UPLOADS_ROOT, {
-  setHeaders: (res) => {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
-  },
-}));
 
 app.use(morgan("combined"));
 
