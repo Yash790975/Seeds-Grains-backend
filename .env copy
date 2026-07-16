@@ -1,0 +1,76 @@
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/seeds-grains-db
+NODE_ENV=development
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USER=abhishekthakur7773@gmail.com
+MAIL_PASS=cgzqfvtrppjgtdbx
+COMPANY_MAIL=abhishekthakur7773@gmail.com
+COMPANY_NAME=Seeds & Grains Export Co.
+ADMIN_ENCRYPTION_KEY=c41ce0afc7c5bfdb654d7fcf5f299be5b76b64b294b0699464bfe4106961cee4
+CLOUDINARY_CLOUD_NAME=dz7qhrspm
+CLOUDINARY_API_KEY=122621667156256
+CLOUDINARY_API_SECRET=KTCgMMoNw5O3EWwfMRaT4pKdcwk
+OTP_EXPIRES_MINUTES=5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# PORT=5000
+# MONGODB_URI=mongodb://localhost:27017/seeds-grains-db
+# MONGODB_URI=mongodb+srv://yasrajthakur87501_db_user:DoQkFvtGRipGAoO2@cluster0.oqeh7ln.mongodb.net/seeds-grains-db
+# NODE_ENV=development
+
+# # Nodemailer (Gmail SMTP) 
+# MAIL_HOST=smtp.gmail.com
+# MAIL_PORT=587
+# # MAIL_USER=yasrajthakur.cyberinstant@gmail.com
+# # MAIL_PASS=lxszrgnugelcannc
+# MAIL_USER=abhishekthakur7773@gmail.com
+# MAIL_PASS=cgzqfvtrppjgtdbx
+
+# # The company's inbox — all enquiry notifications land here
+# COMPANY_MAIL=abhishekthakur7773@gmail.com
+# COMPANY_NAME=Seeds & Grains Export Co.
+
+# # Admin Password Encryption
+# # Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+# ADMIN_ENCRYPTION_KEY=c41ce0afc7c5bfdb654d7fcf5f299be5b76b64b294b0699464bfe4106961cee4
+
+# CLOUDINARY_CLOUD_NAME=dz7qhrspm
+# CLOUDINARY_API_KEY=122621667156256
+# CLOUDINARY_API_SECRET=KTCgMMoNw5O3EWwfMRaT4pKdcwk
+
+# # OTP expiry (minutes)
+# OTP_EXPIRES_MINUTES=5
